@@ -1,0 +1,14 @@
+{
+  "name": "Hollow Hands",
+  "short_name": "Hollow Hands",
+  "description": "Two hands. No legs. A VR horror game.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070909",
+  "theme_color": "#070909",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ],
+  "ovr_package_name": "com.hollowhands.game"
+}
