@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hollow Hands</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-512.png">
+<meta name="theme-color" content="#070909">
+<style>
+  html, body { margin: 0; height: 100%; background: #070909; overflow: hidden; font-family: ui-monospace, Consolas, monospace; color: #ddd; }
+  canvas { display: block; }
+  #overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at center, rgba(40,0,0,.55), rgba(0,0,0,.92)); z-index: 10; }
+  .card { text-align: center; padding: 28px 32px; max-width: 460px; width: calc(100% - 32px); box-sizing: border-box; }
+  h1 { font-size: 54px; margin: 0; color: #c11; letter-spacing: 4px; text-shadow: 0 0 18px #600, 0 4px 0 #300; }
+  .sub { color: #888; margin: 6px 0 26px; font-size: 13px; letter-spacing: 2px; }
+  label { display: block; text-align: left; font-size: 12px; color: #999; margin-bottom: 6px; letter-spacing: 1px; }
+  input { width: 100%; box-sizing: border-box; padding: 12px; font: inherit; font-size: 20px; background: #111; color: #fff; border: 1px solid #400; text-transform: uppercase; letter-spacing: 2px; }
+  button { display: block; width: 100%; margin-top: 12px; padding: 14px; font: inherit; font-size: 18px; letter-spacing: 3px; cursor: pointer; border: 1px solid #a00; background: #2a0000; color: #ff5555; }
+  button:hover:not(:disabled) { background: #400; }
+  button:disabled { opacity: .45; cursor: default; }
+  #play { border-color: #444; background: #151515; color: #ccc; }
+  .help { margin-top: 20px; font-size: 12px; color: #777; line-height: 1.7; text-align: left; }
+  #hud { display: none; position: fixed; left: 12px; bottom: 12px; font-size: 12px; color: #aaa; background: rgba(0,0,0,.5); padding: 8px 10px; line-height: 1.6; z-index: 5; }
+  #cross { position: fixed; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: rgba(255,80,80,.8); z-index: 5; pointer-events: none; }
+  #announce { position: fixed; top: 18px; left: 0; right: 0; text-align: center; color: #ff4444; font-size: 22px; letter-spacing: 3px; opacity: 0; transition: opacity .4s; pointer-events: none; z-index: 6; text-shadow: 0 0 8px #000; }
+  #typemode { display: none; position: fixed; top: 60px; left: 0; right: 0; text-align: center; color: #7f7; z-index: 6; }
+</style>
+<script type="importmap">{ "imports": { "three": "./lib/three.module.js" } }</script>
+<script src="lib/peerjs.min.js"></script>
+</head>
+<body>
+<div id="overlay">
+  <div class="card">
+    <h1>HOLLOW<br>HANDS</h1>
+    <div class="sub">TWO HANDS. NO LEGS. RUN.</div>
+    <label for="name">YOUR NAME</label>
+    <input id="name" maxlength="12" autocomplete="off" spellcheck="false">
+    <button id="vr" disabled>CHECKING VR...</button>
+    <button id="play">PLAY ON PC</button>
+    <div class="help">
+      VR: grab the ground with your hands and push to move. Swing and let go to jump. Climb trees. Right stick = turn. Y = mute.<br>
+      PC: WASD move · SPACE jump · mouse look · click buttons · M = mute · TAB at the computer = type.<br>
+      Find the cabin computer to change name, room, color, mode.
+    </div>
+  </div>
+</div>
+<div id="hud">WASD move · SPACE jump · click to press · M mute · TAB at computer to type · ESC release mouse<div id="cross"></div></div>
+<div id="announce"></div>
+<div id="typemode">TYPING INTO COMPUTER — press TAB to stop</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
